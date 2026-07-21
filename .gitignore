@@ -48,3 +48,8 @@ download_history.json
 skipped_documents_report.txt
 consultations_and_events.*
 test_results.*
+
+# Python Cache and build
+__pycache__/
+*.py[cod]
+*$py.class
