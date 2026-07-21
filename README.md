@@ -1,6 +1,6 @@
 # NHS Records Downloader
 
-A Ruby script to securely download your NHS GP records, documents, and test results locally.
+A Python script to securely download your NHS GP records, documents, and test results locally.
 
 ## Security Note
 
@@ -8,9 +8,9 @@ A Ruby script to securely download your NHS GP records, documents, and test resu
 
 ## Prerequisites
 
-- Ruby 2.7 or higher
+- Python 3.8 or higher
 - Chrome browser installed
-- Bundler gem (`gem install bundler` if not installed)
+- Google Chrome Driver (typically managed automatically by Selenium)
 - 1Password CLI (optional, but recommended): `brew install --cask 1password-cli`
 
 ## Setup
@@ -22,14 +22,14 @@ A Ruby script to securely download your NHS GP records, documents, and test resu
    cd nhs-records
    ```
 
-2. Install Ruby dependencies:
+2. Install Python dependencies:
    ```bash
-   bundle install
+   pip install -r requirements.txt
    ```
 
 3. Run the interactive setup script:
    ```bash
-   ruby setup.rb
+   python3 setup.py
    ```
 
    This will:
@@ -40,7 +40,7 @@ A Ruby script to securely download your NHS GP records, documents, and test resu
 
 4. Test your setup:
    ```bash
-   ./nhs_records_downloader.rb --test-login
+   python3 nhs_records_downloader.py --test-login
    ```
 
 ### Manual Setup
@@ -61,7 +61,7 @@ A Ruby script to securely download your NHS GP records, documents, and test resu
 
 3. Either run the setup script:
    ```bash
-   ruby setup.rb
+   python3 setup.py
    ```
    
    Or manually create `.env`:
@@ -85,13 +85,13 @@ NHS_NUMBER=your_nhs_number
 
 Run the main script to download all records:
 ```bash
-./nhs_records_downloader.rb
+python3 nhs_records_downloader.py
 ```
 
 ### Command Line Options
 
 ```bash
-./nhs_records_downloader.rb [options]
+python3 nhs_records_downloader.py [options]
 
 Options:
   -s, --sections SECTIONS    Comma-separated list of sections to download
@@ -106,22 +106,22 @@ Options:
 
 Download only test results:
 ```bash
-./nhs_records_downloader.rb -s test
+python3 nhs_records_downloader.py -s test
 ```
 
 Download only documents and consultations:
 ```bash
-./nhs_records_downloader.rb -s documents,consultations
+python3 nhs_records_downloader.py -s documents,consultations
 ```
 
 Quick scan of test results without details:
 ```bash
-./nhs_records_downloader.rb -s test --skip-details
+python3 nhs_records_downloader.py -s test --skip-details
 ```
 
 Debug mode with verbose output:
 ```bash
-./nhs_records_downloader.rb -s test -v
+python3 nhs_records_downloader.py -s test -v
 ```
 
 ### Download Location and Formats
@@ -172,10 +172,10 @@ The script will:
 
 ## Troubleshooting
 
-- **"cannot load such file -- selenium-webdriver"**: Run `bundle install` first
+- **"ModuleNotFoundError: No module named 'selenium'"**: Run `pip install -r requirements.txt` first
 - **"1Password CLI is not signed in"**: Run `eval $(op signin)` in your terminal
 - **"Could not find 1Password item"**: Ensure your NHS login item exists in 1Password
-- **Login fails**: Check your credentials and try `./nhs_records_downloader.rb --test-login` to debug
+- **Login fails**: Check your credentials and try `python3 nhs_records_downloader.py --test-login` to debug
 
 ## Features
 
@@ -192,6 +192,6 @@ The script will:
 
 ## Requirements
 
-- Ruby 2.7+
+- Python 3.8+
 - Chrome browser
-- ChromeDriver (automatically installed via webdrivers gem)
+- Google Chrome Driver (automatically handled via Selenium)
