@@ -80,5 +80,13 @@ class TestNHSRecordsDownloader(unittest.TestCase):
         self.assertTrue(downloader.document_already_downloaded("12345", "Some Letter", "2025-07-21"))
         self.assertFalse(downloader.document_already_downloaded("99999", "Other Letter", "2025-07-21"))
 
+    @patch('nhs_records_downloader.NHSRecordsDownloader.setup_driver')
+    @patch('nhs_records_downloader.NHSRecordsDownloader.check_rate_limit_lock')
+    @patch('nhs_records_downloader.NHSRecordsDownloader.load_download_history')
+    @patch('nhs_records_downloader.NHSRecordsDownloader.setup_download_directory')
+    def test_init_with_no_options(self, mock_setup_dir, mock_load_hist, mock_lock, mock_setup_driver):
+        downloader = NHSRecordsDownloader()
+        self.assertEqual(downloader.options, {})
+
 if __name__ == '__main__':
     unittest.main()

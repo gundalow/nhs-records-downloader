@@ -27,8 +27,8 @@ from selenium.common.exceptions import NoSuchElementException, TimeoutException
 load_dotenv()
 
 class NHSRecordsDownloader:
-    def __init__(self, options):
-        self.options = options
+    def __init__(self, options=None):
+        self.options = options or {}
         self.download_dir = os.path.join(os.getcwd(), 'nhs_downloads')
         self.use_1password = self.check_1password_available()
         self.download_history = {}
@@ -836,12 +836,13 @@ class NHSRecordsDownloader:
         ]
 
         sections = all_sections
-        if self.options["sections"]:
-            selected = self.options["sections"]
+        sections_opt = self.options.get("sections", [])
+        if sections_opt:
+            selected = sections_opt
             sections = [s for s in all_sections if any(x.lower() in s["name"].lower() for x in selected)]
 
         if not sections:
-            print(f"No matching sections found for: {', '.join(self.options['sections'])}")
+            print(f"No matching sections found for: {', '.join(sections_opt)}")
             return
 
         print(f"Will download: {', '.join(s['name'] for s in sections)}")
@@ -920,7 +921,7 @@ class NHSRecordsDownloader:
             all_test_results = []
             time.sleep(2)
 
-            if self.options["verbose"]:
+            if self.options.get("verbose", False):
                 print(f"Current URL: {self.driver.current_url}")
                 print(f"Page title: {self.driver.title}")
 
@@ -1011,7 +1012,7 @@ class NHSRecordsDownloader:
                             for test in test_info:
                                 try:
                                     details = {}
-                                    if not self.options["skip_details"]:
+                                    if not self.options.get("skip_details", False):
                                         # Re-find the group and card to avoid stale element
                                         refreshed_groups = self.driver.find_elements(By.CSS_SELECTOR, "div[data-purpose='record-item']")
                                         if group_index < len(refreshed_groups):
@@ -1077,7 +1078,7 @@ class NHSRecordsDownloader:
                             test_date = date_elem.text.strip()
 
                             details = {}
-                            if not self.options["skip_details"]:
+                            if not self.options.get("skip_details", False):
                                 print(f"Processing: {test_name} - {test_date}")
                                 link.click()
                                 time.sleep(2)
@@ -1141,7 +1142,7 @@ class NHSRecordsDownloader:
                         for test in test_info:
                             try:
                                 details = {}
-                                if not self.options["skip_details"]:
+                                if not self.options.get("skip_details", False):
                                     current_groups = self.driver.find_elements(By.CSS_SELECTOR, "section[data-qa='test-results-group']")
                                     if group_index < len(current_groups):
                                         current_group = current_groups[group_index]
@@ -1751,7 +1752,7 @@ class NHSRecordsDownloader:
     def run(self):
         try:
             self.login()
-            if self.options["test_login"]:
+            if self.options.get("test_login", False):
                 print("\n✅ Login test completed successfully!")
                 input("Press Enter to close the browser...")
                 return
@@ -1764,7 +1765,7 @@ class NHSRecordsDownloader:
         except Exception as e:
             print(f"Error: {e}")
         finally:
-            if self.download_history and not self.options["test_login"]:
+            if self.download_history and not self.options.get("test_login", False):
                 self.save_download_history()
             if self.driver:
                 self.driver.quit()
